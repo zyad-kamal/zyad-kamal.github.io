@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>زياد كمال — مونتير فيديو ومحتوى عربي</title>
+<meta name="description" content="زياد كمال، مونتير فيديو ومحتوى عربي في القاهرة. مونتاج ريلز وشورتس ٩:١٦، تحويل فيديو طويل لثلاث شورتس، كتابة سكريبت، كابشن وترجمة، تصميم مصغرات، وفيديو بالـAI.">
+<meta name="theme-color" content="#12100e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="زياد كمال">
+<link rel="icon" href="icon-192.png" type="image/png">
+<style>
+  :root{
+    --bg:#12100e;
+    --bg-2:#191612;
+    --card:#1e1a16;
+    --line:#2e2822;
+    --ink:#f3eee5;
+    --muted:#a89e90;
+    --gold:#c9a15a;
+    --gold-soft:#e2c48f;
+    --wa:#1f8a5a;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.75;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 26px;text-align:center;position:relative}
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 -1px 0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line),transparent);
+  }
+  .badge{
+    width:74px;height:74px;margin:0 auto 16px;border-radius:50%;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 30% 25%,#2a241d,#171411);
+    border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  .badge svg{width:30px;height:30px;fill:var(--gold)}
+  h1{font-size:30px;line-height:1.3;margin:0 0 6px;letter-spacing:.2px}
+  .role{color:var(--gold-soft);font-size:15px;margin:0 0 16px}
+  .lead{margin:0 0 14px;color:#e6dfd3}
+  .meta{
+    font-size:14px;color:var(--muted);margin:0 auto 22px;max-width:34em;
+    padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);
+  }
+  .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:0 22px;border-radius:14px;
+    font-size:16px;font-weight:600;text-decoration:none;
+    border:1px solid transparent;transition:transform .12s ease,opacity .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:20px;height:20px}
+  .btn.primary{background:var(--gold);color:#191410}
+  .btn.wa{background:var(--wa);color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+
+  /* ---------- sections ---------- */
+  section{padding:34px 0 8px}
+  h2{
+    font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px;
+  }
+  h2::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+
+  /* ---------- services ---------- */
+  .cards{display:grid;gap:10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;display:flex;align-items:flex-start;gap:12px;
+  }
+  .card .txt{flex:1;min-width:0}
+  .card .name{font-weight:600;font-size:16px;display:block}
+  .card .note{color:var(--muted);font-size:13.5px;display:block;line-height:1.6}
+  .price{
+    flex:none;font-weight:700;font-size:15px;color:var(--gold-soft);
+    background:rgba(201,161,90,.1);border:1px solid rgba(201,161,90,.25);
+    border-radius:12px;padding:6px 11px;white-space:nowrap;align-self:center;
+  }
+  .fineprint{color:var(--muted);font-size:13px;margin:12px 2px 0}
+
+  /* ---------- work ---------- */
+  .films{display:grid;gap:14px}
+  .film{
+    display:block;text-decoration:none;border-radius:var(--radius);overflow:hidden;
+    background:var(--card);border:1px solid var(--line);position:relative;
+  }
+  .film img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .film .cap{padding:11px 14px 13px}
+  .film .t{font-size:15.5px;font-weight:600;line-height:1.55;display:block}
+  .film .k{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(18,16,14,.72);border:1px solid rgba(226,196,143,.5);
+    backdrop-filter:blur(2px);
+  }
+  .play svg{width:18px;height:18px;fill:var(--gold-soft);margin-inline-start:2px}
+  .film.short img{aspect-ratio:4/5}
+  .film.short .play{width:46px;height:46px}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;gap:10px;counter-reset:s}
+  .step{
+    display:flex;gap:12px;align-items:flex-start;background:var(--bg-2);
+    border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;
+  }
+  .step .n{
+    flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(201,161,90,.14);color:var(--gold-soft);font-size:13px;font-weight:700;
+  }
+  .step p{margin:0;font-size:15px;color:#e6dfd3}
+
+  /* ---------- contact ---------- */
+  .contact{display:grid;gap:10px;margin-top:4px}
+  .contact .btn{width:100%}
+  .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+  footer{
+    margin-top:34px;padding:20px 0 26px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px;text-align:center;
+  }
+
+  /* ---------- dock ---------- */
+  .dock{
+    position:fixed;inset-inline:0;bottom:0;z-index:20;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(18,16,14,.92);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .dock .inner{max-width:640px;margin:0 auto;display:flex;gap:10px}
+  .dock .btn{flex:1;min-height:48px;font-size:15.5px}
+  @media (min-width:560px){
+    .films{grid-template-columns:1fr 1fr}
+    .films .film.short{grid-column:span 1}
+    h1{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+    </div>
+    <h1>زياد كمال</h1>
+    <p class="role">مونتير فيديو ومحتوى عربي · القاهرة</p>
+    <p class="lead">
+      أحوّل الفيديو اللي عندك لريلز وشورتس ٩:١٦ جاهزة للنشر: قص وإيقاع سريع، كابشن عربي متزامن وواضح على الموبايل، موسيقى، وتصدير مظبوط ليوتيوب وتيك توك وإنستجرام.
+    </p>
+    <p class="meta">الشغل على CapCut من الموبايل · التسليم خلال ٢٤–٤٨ ساعة · تعديل واحد مجاني</p>
+    <div class="cta-row">
+      <a class="btn wa" href="https://wa.me/201035073075" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.85 9.85 0 0 0 4.69 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm5.76 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.92-1.15-4.75-4.17-4.9-4.37-.14-.2-1.15-1.53-1.15-2.92 0-1.38.72-2.06.98-2.35.26-.29.56-.36.75-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 1.96.87 2.1.07.14.12.31.02.5-.1.2-.15.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.23 1.6 1.99 1.1.98 2.02 1.29 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+        كلّمني واتساب
+      </a>
+      <a class="btn ghost" href="https://www.youtube.com/@ZZKKKM" rel="noopener">القناة على يوتيوب</a>
+    </div>
+  </header>
+
+  <section id="services">
+    <h2>الخدمات والأسعار</h2>
+    <p class="sub">أسعار ثابتة ومعلنة، من غير مفاوضات على كل طلب.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="txt"><span class="name">ريل / شورت عمودي ٩:١٦</span><span class="note">من تصوير جاهز عندك</span></span>
+        <span class="price">250 جنيه</span>
+      </div>
+      <div class="card">
+        <span class="txt"><span class="name">ريل من الصفر</span><span class="note">من غير تصوير جاهز</span></span>
+        <span class="price">400 جنيه</span>
+      </div>
+      <div class="card">
+        <span class="txt"><span class="name">٣ شورتس من فيديو طويل</span><span class="note">كل مقطع فكرة واحدة، جاهزة للنشر</span></span>
+        <span class="price">900 جنيه</span>
+      </div>
+      <div class="card">
+        <span class="txt"><span class="name">كتابة سكريبت فيديو قصير</span><span class="note">عربي، بالعامية أو بالفصحى</span></span>
+        <span class="price">150 جنيه</span>
+      </div>
+      <div class="card">
+        <span class="txt"><span class="name">تصميم صورة مصغرة (ثمبنيل)</span><span class="note">ليوتيوب أو الصفحة</span></span>
+        <span class="price">100 جنيه</span>
+      </div>
+      <div class="card">
+        <span class="txt"><span class="name">إعلان فيديو قصير بالـAI</span><span class="note">مشاهد مولّدة بالذكاء الاصطناعي + مونتاج</span></span>
+        <span class="price">300 جنيه</span>
+      </div>
+      <div class="card">
+        <span class="txt"><span class="name">كابشن وترجمة</span><span class="note">كابشن عربي متزامن على أي فيديو</span></span>
+        <span class="price">بالتفاهم</span>
+      </div>
+      <div class="card">
+        <span class="txt"><span class="name">باكدج شهري</span><span class="note">عدد فيديوهات ثابت كل شهر بسعر واحد</span></span>
+        <span class="price">بالاتفاق</span>
+      </div>
+    </div>
+    <p class="fineprint">الأسعار بالجنيه المصري.</p>
+  </section>
+
+  <section id="work">
+    <h2>نماذج من الشغل</h2>
+    <p class="sub">حلقات كاملة وشورتس من قناتي «حكايه من التاريخ».</p>
+    <div class="films">
+      <a class="film" href="https://www.youtube.com/watch?v=8wa8E6eM3Y0" rel="noopener">
+        <img src="saladin.jpg" alt="محرر القدس — صلاح الدين الأيوبي" loading="lazy" width="480" height="270">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+        <span class="cap"><span class="t">محرر القدس — صلاح الدين الأيوبي</span><span class="k">فيلم كامل · يوتيوب</span></span>
+      </a>
+      <a class="film" href="https://www.youtube.com/watch?v=HXyM6EuuGPA" rel="noopener">
+        <img src="khalid.jpg" alt="سيف الله المسلول — خالد بن الوليد" loading="lazy" width="480" height="270">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+        <span class="cap"><span class="t">سيف الله المسلول — خالد بن الوليد</span><span class="k">فيلم كامل · يوتيوب</span></span>
+      </a>
+      <a class="film" href="https://www.youtube.com/watch?v=F3TauveNnNI" rel="noopener">
+        <img src="ainjalut.jpg" alt="اللي كسر المغول — سيف الدين قطز وعين جالوت" loading="lazy" width="480" height="270">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+        <span class="cap"><span class="t">اللي كسر المغول — سيف الدين قطز</span><span class="k">فيلم كامل · يوتيوب</span></span>
+      </a>
+      <a class="film" href="https://www.youtube.com/watch?v=D0eh2mwnwCo" rel="noopener">
+        <img src="genghis.jpg" alt="الراجل اللي طلع من السهوب — جنكيز خان" loading="lazy" width="480" height="270">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+        <span class="cap"><span class="t">الراجل اللي طلع من السهوب — جنكيز خان</span><span class="k">فيلم كامل · يوتيوب</span></span>
+      </a>
+      <a class="film short" href="https://www.youtube.com/shorts/nct5iFK_VyQ" rel="noopener">
+        <img src="short.jpg" alt="شورت — الولد اللي اترمى" loading="lazy" width="480" height="600">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+        <span class="cap"><span class="t">الولد اللي اترمى — شورت</span><span class="k">٩:١٦ · يوتيوب شورتس</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>بنشتغل إزاي</h2>
+    <p class="sub">من أول رسالة لحد الفيديو جاهز للنشر.</p>
+    <div class="steps">
+      <div class="step"><span class="n">١</span><p>تبعتلي الفيديو أو الصور، وتقولي عايز إيه بالظبط ومقاس المنصة.</p></div>
+      <div class="step"><span class="n">٢</span><p>أشتغل عليه وأرجّعلك نسخة أولى للمراجعة.</p></div>
+      <div class="step"><span class="n">٣</span><p>تعديل واحد مجاني، وبعدها التسليم النهائي خلال ٢٤–٤٨ ساعة من استلام المواد.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>تواصل</h2>
+    <p class="sub">أسرع طريقة: رسالة واتساب. ابعتلي الفيديو والفكرة وأنا أرد عليك.</p>
+    <div class="contact">
+      <a class="btn wa" href="https://wa.me/201035073075" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.85 9.85 0 0 0 4.69 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm5.76 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.92-1.15-4.75-4.17-4.9-4.37-.14-.2-1.15-1.53-1.15-2.92 0-1.38.72-2.06.98-2.35.26-.29.56-.36.75-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 1.96.87 2.1.07.14.12.31.02.5-.1.2-.15.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.23 1.6 1.99 1.1.98 2.02 1.29 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+        واتساب <span class="num">01035073075</span>
+      </a>
+      <a class="btn ghost" href="https://wa.me/201557887957" rel="noopener">
+        واتساب <span class="num">01557887957</span>
+      </a>
+      <a class="btn ghost" href="https://www.youtube.com/@ZZKKKM" rel="noopener">قناة «حكايه من التاريخ» على يوتيوب</a>
+    </div>
+  </section>
+
+  <footer>
+    زياد كمال · مونتير فيديو ومحتوى عربي · القاهرة
+  </footer>
+
+</main>
+
+<div class="dock">
+  <div class="inner">
+    <a class="btn wa" href="https://wa.me/201035073075" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.85 9.85 0 0 0 4.69 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm5.76 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.92-1.15-4.75-4.17-4.9-4.37-.14-.2-1.15-1.53-1.15-2.92 0-1.38.72-2.06.98-2.35.26-.29.56-.36.75-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 1.96.87 2.1.07.14.12.31.02.5-.1.2-.15.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.23 1.6 1.99 1.1.98 2.02 1.29 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+      واتساب
+    </a>
+    <a class="btn ghost" href="https://www.youtube.com/@ZZKKKM" rel="noopener">يوتيوب</a>
+  </div>
+</div>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
