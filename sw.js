@@ -1,5 +1,5 @@
 /* Service worker: keeps the page usable offline and makes it feel like an app. */
-const CACHE = "zyad-site-v1";
+const CACHE = "zyad-site-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -35,21 +35,18 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigations: serve the cached shell first, refresh it in the background.
+  // Navigations: fresh when online, the cached shell when offline.
   if (req.mode === "navigate") {
     event.respondWith(
-      caches.match("./index.html").then((cached) => {
-        const network = fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE).then((c) => c.put("./index.html", copy));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || network;
-      })
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put("./index.html", copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match("./index.html"))
     );
     return;
   }
