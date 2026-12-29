@@ -1,0 +1,19 @@
+{
+  "name": "زياد كمال — مونتير فيديو ومحتوى عربي",
+  "short_name": "زياد كمال",
+  "description": "مونتاج ريلز وشورتس ٩:١٦، تحويل فيديو طويل لثلاث شورتس، كتابة سكريبت، كابشن وترجمة، تصميم مصغرات، وفيديو بالـAI.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#12100e",
+  "theme_color": "#12100e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
