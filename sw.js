@@ -1,5 +1,5 @@
 /* Service worker: keeps the page usable offline and makes it feel like an app. */
-const CACHE = "zyad-site-v3";
+const CACHE = "zyad-site-v4";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,7 +11,9 @@ const SHELL = [
   "./khalid.jpg",
   "./ainjalut.jpg",
   "./genghis.jpg",
-  "./short.jpg"
+  "./short.jpg",
+  "./poster-khalid.jpg",
+  "./poster-qutuz.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -34,6 +36,10 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Media and partial (range) requests go straight to the network: caching a
+  // 206 slice of an mp4 breaks playback the next time it is requested.
+  if (req.headers.get("range") || /\.(mp4|webm|m4a|mp3)$/i.test(url.pathname)) return;
 
   // Navigations: fresh when online, the cached shell when offline.
   if (req.mode === "navigate") {
