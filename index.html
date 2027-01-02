@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>زياد كمال — مونتير فيديو ومحتوى عربي</title>
-<meta name="description" content="زياد كمال، مونتير فيديو ومحتوى عربي في القاهرة. مونتاج ريلز وشورتس ٩:١٦، تحويل فيديو طويل لثلاث شورتس، كتابة سكريبت، كابشن وترجمة، تصميم مصغرات، وفيديو بالـAI.">
+<meta name="description" content="زياد كمال، مونتير فيديو ومحتوى عربي في القاهرة. مونتاج ريلز وشورتس ٩:١٦، تحويل فيديو طويل لثلاث شورتس، كتابة سكريبت، كابشن وترجمة، تصميم مصغرات، وفيديو بالـAI، ومسلسلات وأفلام AI كرتون ٣D بحركة وكلام.">
 <meta name="theme-color" content="#12100e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -154,7 +154,22 @@
     .films .film.short{grid-column:span 1}
     h1{font-size:34px}
   }
+/* ---------- ai series ---------- */
+  .examples{display:grid;gap:10px}
+  .ex{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;
+  }
+  .ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .ex-t{font-weight:600;font-size:16px}
+  .ex-d{
+    flex:none;font-size:13px;font-weight:600;color:var(--gold-soft);
+    background:rgba(201,161,90,.1);border:1px solid rgba(201,161,90,.25);
+    border-radius:999px;padding:3px 11px;white-space:nowrap;
+  }
+  .ex .ex-p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
 </style>
+
 </head>
 <body>
 
@@ -212,6 +227,10 @@
         <span class="price">300 جنيه</span>
       </div>
       <div class="card">
+        <span class="txt"><span class="name">مسلسلات وأفلام AI</span><span class="note">مشاهد كرتون ٣D بحركة وكلام، حلقات مسلسلات قصيرة، إعلانات، وأفلام قصيرة</span></span>
+        <span class="price">من 400 جنيه</span>
+      </div>
+      <div class="card">
         <span class="txt"><span class="name">كابشن وترجمة</span><span class="note">كابشن عربي متزامن على أي فيديو</span></span>
         <span class="price">بالتفاهم</span>
       </div>
@@ -221,6 +240,22 @@
       </div>
     </div>
     <p class="fineprint">الأسعار بالجنيه المصري.</p>
+  </section>
+
+  <section id="ai-series">
+    <h2>مسلسلات وأفلام AI</h2>
+    <p class="sub">مشاهد كرتون ٣D بحركة وكلام: حلقات مسلسلات قصيرة، إعلانات، وأفلام قصيرة. الشخصيات بتتحرك وبتتكلم، والكابشن باسم كل شخصية.</p>
+    <div class="examples">
+      <div class="ex">
+        <div class="ex-head"><span class="ex-t">مشهد كوميدي عائلي</span><span class="ex-d">٢٤ ثانية</span></div>
+        <p class="ex-p">عيلة مصرية في مطبخ البيت، حوار بالعامية بين الأب والأم والابن والبنت، وآخر جملة بتقلب المعنى وتضحّك. كرتون ٣D ستايل بيكسار، الشخصيات بتتحرك وبتتكلم، وكل شخصية بصوتها.</p>
+      </div>
+      <div class="ex">
+        <div class="ex-head"><span class="ex-t">مشهد الجاتوه</span><span class="ex-d">٨ ثواني</span></div>
+        <p class="ex-p">لقطة واحدة قصيرة حوالين جاتوه في البيت، كوميديا في ٨ ثواني بنفس الستايل. مناسبة للريلز والإعلانات القصيرة.</p>
+      </div>
+    </div>
+    <p class="fineprint">المشهد ٢٥–٣٠ ثانية من ٤٠٠ جنيه · الأسعار بالجنيه المصري.</p>
   </section>
 
   <section id="work">

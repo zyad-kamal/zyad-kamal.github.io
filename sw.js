@@ -1,5 +1,5 @@
 /* Service worker: keeps the page usable offline and makes it feel like an app. */
-const CACHE = "zyad-site-v2";
+const CACHE = "zyad-site-v3";
 const SHELL = [
   "./",
   "./index.html",
