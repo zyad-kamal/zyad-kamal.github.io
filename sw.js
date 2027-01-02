@@ -12,7 +12,7 @@ const SHELL = [
   "./ainjalut.jpg",
   "./genghis.jpg",
   "./short.jpg",
-  "./poster-khalid.jpg",
+  "./poster-khalid-clean.jpg",
   "./poster-qutuz.jpg"
 ];
 
