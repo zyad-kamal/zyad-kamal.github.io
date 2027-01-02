@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>زياد كمال — مونتير فيديو ومحتوى عربي</title>
-<meta name="description" content="زياد كمال، مونتير فيديو ومحتوى عربي في القاهرة. مونتاج ريلز وشورتس ٩:١٦، تحويل فيديو طويل لثلاث شورتس، كتابة سكريبت، كابشن وترجمة، تصميم مصغرات، وفيديو بالـAI، ومسلسلات وأفلام AI كرتون ٣D بحركة وكلام.">
+<meta name="description" content="زياد كمال، مونتير فيديو ومحتوى عربي في القاهرة. مونتاج ريلز وشورتس ٩:١٦، تحويل فيديو طويل لثلاث شورتس، كتابة سكريبت، كابشن وترجمة، تصميم مصغرات، وفيديو بالـAI، ومسلسلات وأفلام AI كرتون ٣D بحركة وكلام. شغل حقيقي يتفرج عليه في الصفحة.">
 <meta name="theme-color" content="#12100e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -168,6 +168,24 @@
     border-radius:999px;padding:3px 11px;white-space:nowrap;
   }
   .ex .ex-p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+  /* ---------- real work ---------- */
+  .vids{display:grid;gap:14px}
+  .vid{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .vwrap{position:relative;background:#000}
+  .vwrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .snd{
+    position:absolute;inset-block-start:10px;inset-inline-end:10px;
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:36px;padding:0 14px;border-radius:999px;
+    background:rgba(18,16,14,.78);color:var(--ink);
+    border:1px solid rgba(226,196,143,.55);
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    backdrop-filter:blur(2px);
+  }
+  .snd:active{transform:scale(.97)}
+  .snd[aria-pressed="true"]{background:var(--gold);color:#191410;border-color:var(--gold)}
+  .vid .vt{display:block;padding:12px 15px 0;font-size:15.5px;font-weight:600;line-height:1.55}
+  .vid .vk{display:block;padding:3px 15px 14px;color:var(--gold-soft);font-size:13.5px}
 </style>
 
 </head>
@@ -197,6 +215,31 @@
       <a class="btn ghost" href="https://www.youtube.com/@ZZKKKM" rel="noopener">القناة على يوتيوب</a>
     </div>
   </header>
+
+  <section id="real-work">
+    <h2>شغل حقيقي</h2>
+    <p class="sub">مشاهد جاهزة من شغلي — اتفرج عليها هنا في الصفحة، من غير ما تسيبها.</p>
+    <div class="vids">
+      <div class="vid">
+        <div class="vwrap">
+          <video id="v-khalid" src="web-khalid.mp4" poster="poster-khalid.jpg" width="1280" height="720"
+                 muted loop playsinline autoplay preload="metadata"></video>
+          <button class="snd" type="button" data-video="v-khalid" aria-pressed="false">الصوت</button>
+        </div>
+        <span class="vt">مشهد سينمائي كرتون ٣D — خالد بن الوليد</span>
+        <span class="vk">مشهد ٥–٧ ثواني بصوت — من ٤٠٠ جنيه</span>
+      </div>
+      <div class="vid">
+        <div class="vwrap">
+          <video id="v-qutuz" src="ainjalut-scene.mp4" poster="poster-qutuz.jpg" width="1280" height="720"
+                 muted loop playsinline autoplay preload="metadata"></video>
+          <button class="snd" type="button" data-video="v-qutuz" aria-pressed="false">الصوت</button>
+        </div>
+        <span class="vt">مشهد سينمائي — قطز في عين جالوت</span>
+        <span class="vk">مشهد ٥–٧ ثواني بصوت — من ٤٠٠ جنيه</span>
+      </div>
+    </div>
+  </section>
 
   <section id="services">
     <h2>الخدمات والأسعار</h2>
@@ -335,6 +378,31 @@
   </div>
 </div>
 
+<script>
+  (function () {
+    var videos = Array.prototype.slice.call(document.querySelectorAll(".vwrap video"));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".snd"));
+    function reset() {
+      videos.forEach(function (v) { v.muted = true; });
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "الصوت"; });
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var v = document.getElementById(btn.getAttribute("data-video"));
+        if (!v) return;
+        var turnOn = v.muted;
+        reset();
+        if (turnOn) {
+          v.muted = false;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+          btn.setAttribute("aria-pressed", "true");
+          btn.textContent = "إسكات";
+        }
+      });
+    });
+  })();
+</script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
